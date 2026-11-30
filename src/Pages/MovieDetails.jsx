@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { TMDB_API_KEY, TMDB_IMAGE_BASE, buildTmdbUrl } from '../config/tmdb';
 
 export const MovieDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -101,7 +102,9 @@ export const MovieDetails = () => {
         <div className='spinner-border text-info' role='status'>
           <span className='sr-only'>Loading...</span>
         </div>
-        <p className='mt-2 mb-0'>Loading movie details...</p>
+        <p className='mt-3 mb-0' style={{ color: 'var(--mh-text-secondary)' }}>
+          Loading movie details...
+        </p>
       </div>
     );
   }
@@ -109,10 +112,10 @@ export const MovieDetails = () => {
   if (error || !movie) {
     return (
       <div className='container py-5 text-center'>
-        <div className='alert alert-danger' role='alert'>
+        <div className='alert alert-danger mx-auto' style={{ maxWidth: '560px' }} role='alert'>
           {error || 'Movie not found.'}
         </div>
-        <Link to='/' className='btn btn-outline-light rounded-pill px-4 mt-2'>
+        <Link to='/' className='btn mh-btn-primary mt-2'>
           Back to Home
         </Link>
       </div>
@@ -128,125 +131,99 @@ export const MovieDetails = () => {
       ? `${movie.vote_average.toFixed(1)} / 10`
       : '-';
 
+  const stats = [
+    { label: 'Release Date', value: movie.release_date || '-' },
+    { label: 'Runtime', value: movie.runtime ? `${movie.runtime} min` : '-' },
+    { label: 'Rating', value: formattedRating },
+    { label: 'Votes', value: movie.vote_count ? movie.vote_count.toLocaleString() : '-' },
+    { label: 'Budget', value: movie.budget ? `₹ ${(movie.budget * 83).toLocaleString()}` : '-' },
+    { label: 'Revenue', value: movie.revenue ? `₹ ${(movie.revenue * 83).toLocaleString()}` : '-' },
+  ];
+
   return (
     <div className='container py-4'>
-      <div className='row'>
-        <div className='col-md-4 mb-3'>
-          <img
-            src={image}
-            alt={movie.title}
-            className='img-fluid rounded shadow-sm'
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = '/FileNotFound.jpg';
-            }}
-          />
-        </div>
-        <div className='col-md-8'>
-          <h3 className='text-info mb-3'>{movie.title}</h3>
-          <p className='text-light mb-3'>{movie.overview || 'No overview available.'}</p>
+      <div className='mb-3'>
+        <button className='btn mh-btn-secondary' onClick={() => navigate(-1)}>
+          <i className='fas fa-arrow-left mr-2' aria-hidden='true'></i>
+          Back
+        </button>
+      </div>
 
-          {Array.isArray(movie.genres) && movie.genres.length > 0 && (
-            <div className='mb-3'>
-              {movie.genres.map((genre) => (
-                <span
-                  key={genre.id}
-                  className='badge text-light mx-2 mb-2 px-3 py-1'
-                  style={{
-                    fontSize: '0.85rem',
-                    borderRadius: '12px',
-                    background:
-                      genre.name.toLowerCase().includes('action') ? 'linear-gradient(135deg, #ff4e50, #f9d423)' :
-                      genre.name.toLowerCase().includes('drama') ? 'linear-gradient(135deg, #636363, #a2ab58)' :
-                      genre.name.toLowerCase().includes('comedy') ? 'linear-gradient(135deg, #f7971e, #ffd200)' :
-                      genre.name.toLowerCase().includes('horror') ? 'linear-gradient(135deg, #000000, #434343)' :
-                      'linear-gradient(135deg, #2193b0, #6dd5ed)'
-                  }}
-                >
-                  {genre.name}
-                </span>
+      <div className='mh-glass-panel p-3 p-md-4'>
+        <div className='row align-items-start'>
+          <div className='col-md-4 mb-4 mb-md-0'>
+            <img
+              src={image}
+              alt={movie.title}
+              className='img-fluid rounded shadow-lg w-100'
+              style={{ border: '1px solid rgba(168, 85, 247, 0.3)', borderRadius: '14px' }}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/FileNotFound.jpg';
+              }}
+            />
+          </div>
+
+          <div className='col-md-8'>
+            <h1 className='font-weight-bold text-white mb-2' style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)' }}>
+              {movie.title}
+            </h1>
+
+            {movie.tagline && (
+              <p className='font-italic mb-3' style={{ color: 'var(--mh-accent-cyan)', fontSize: '0.98rem' }}>
+                &ldquo;{movie.tagline}&rdquo;
+              </p>
+            )}
+
+            {Array.isArray(movie.genres) && movie.genres.length > 0 && (
+              <div className='d-flex flex-wrap mb-3'>
+                {movie.genres.map((genre) => (
+                  <span key={genre.id} className='mh-genre-pill mr-2 mb-2'>
+                    {genre.name}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <p className='mb-4' style={{ color: 'var(--mh-text-secondary)', lineHeight: 1.7 }}>
+              {movie.overview || 'No overview available.'}
+            </p>
+
+            <div className='row'>
+              {stats.map((item) => (
+                <div key={item.label} className='col-6 col-sm-4 mb-3'>
+                  <div className='mh-stat-tile h-100'>
+                    <div className='mh-stat-label'>{item.label}</div>
+                    <div className='mh-stat-value'>{item.value}</div>
+                  </div>
+                </div>
               ))}
             </div>
-          )}
 
-          <div
-            className='p-3 mt-2 rounded shadow'
-            style={{
-              background: 'rgba(0, 0, 0, 0.4)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              color: '#f0f0f0'
-            }}
-          >
-            <table
-              className='table table-bordered table-sm mb-0'
-              style={{
-                color: '#f0f0f0',
-                borderColor: 'rgba(255,255,255,0.3)',
-                boxShadow: '0 0 10px rgba(255,255,255,0.1)',
-                fontSize: '0.95rem'
-              }}
-            >
-              <tbody>
-                <tr>
-                  <th className='pr-3 py-2'>📅 Release Date:</th>
-                  <td className='py-2 px-3'>{movie.release_date || '-'}</td>
-                </tr>
-                <tr>
-                  <th className='pr-3 py-2'>⏱ Runtime:</th>
-                  <td className='py-2 px-3'>{movie.runtime ? `${movie.runtime} min` : '-'}</td>
-                </tr>
-                <tr>
-                  <th className='pr-3 py-2'>⭐ Rating:</th>
-                  <td className='py-2 px-3'>{formattedRating}</td>
-                </tr>
-                <tr>
-                  <th className='pr-3 py-2'>💰 Budget:</th>
-                  <td className='py-2 px-3'>
-                    {movie.budget ? `₹ ${(movie.budget * 83).toLocaleString()}` : '-'}
-                  </td>
-                </tr>
-                <tr>
-                  <th className='pr-3 py-2'>📈 Revenue:</th>
-                  <td className='py-2 px-3'>
-                    {movie.revenue ? `₹ ${(movie.revenue * 83).toLocaleString()}` : '-'}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <div className='mt-3 d-flex flex-wrap align-items-center'>
+              <button
+                className='btn mh-btn-primary mr-3 mb-2'
+                onClick={handlePlayTrailer}
+              >
+                <i className={`fas ${showTrailer ? 'fa-times' : 'fa-play'} mr-2`} aria-hidden='true'></i>
+                {showTrailer ? 'Hide Trailer' : 'Play Trailer'}
+              </button>
 
-            <div className='mt-4 d-flex flex-column flex-md-row'>
               {movie.imdb_id && (
                 <a
                   href={`https://www.imdb.com/title/${movie.imdb_id}`}
-                  className='btn btn-danger mb-2 mb-md-0 w-100 w-md-auto rich-btn'
+                  className='btn mh-btn-imdb mb-2'
                   target='_blank'
                   rel='noopener noreferrer'
-                  style={{
-                    padding: '0.4rem 0.9rem',
-                    fontSize: '0.9rem',
-                    whiteSpace: 'nowrap'
-                  }}
                 >
-                  🎬 View on IMDb
+                  <i className='fas fa-external-link-alt mr-2' aria-hidden='true'></i>
+                  View on IMDb
                 </a>
               )}
-              <button
-                className='btn btn-success w-100 w-md-auto ml-md-auto rich-btn'
-                onClick={handlePlayTrailer}
-                style={{
-                  background: 'linear-gradient(135deg, #28a745, #218838)',
-                  border: 'none',
-                  padding: '0.4rem 0.9rem',
-                  fontSize: '0.9rem',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                {showTrailer ? '⏹ Hide Trailer' : '▶ Play Trailer'}
-              </button>
             </div>
 
             {trailerMessage && (
-              <p className='text-warning small mt-3 mb-0'>{trailerMessage}</p>
+              <p className='text-warning small mt-2 mb-0'>{trailerMessage}</p>
             )}
           </div>
         </div>
@@ -255,8 +232,8 @@ export const MovieDetails = () => {
       {showTrailer && trailerKey && (
         <div className='mt-4 d-flex justify-content-center'>
           <div
-            className='shadow rounded overflow-hidden'
-            style={{ width: '100%', maxWidth: '800px', aspectRatio: '16/9' }}
+            className='mh-glass-panel overflow-hidden w-100'
+            style={{ maxWidth: '860px', aspectRatio: '16/9' }}
           >
             <iframe
               width='100%'
@@ -270,16 +247,6 @@ export const MovieDetails = () => {
           </div>
         </div>
       )}
-
-      <style>{`
-        .rich-btn {
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .rich-btn:hover {
-          transform: scale(1.05);
-          box-shadow: 0 4px 12px rgba(255,255,255,0.3);
-        }
-      `}</style>
     </div>
   );
 };

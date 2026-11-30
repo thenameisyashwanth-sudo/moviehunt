@@ -18,52 +18,43 @@ export const SearchPage = ({ apiPath }) => {
   return (
     <div className='container py-4'>
       {!queryTerm ? (
-        <div className='text-center py-5 text-light'>
-          <h3 className='mb-3'>Enter a movie title in the search bar</h3>
+        <div className='mh-glass-panel p-5 text-center mx-auto my-4' style={{ maxWidth: '560px' }}>
+          <span className='mh-section-eyebrow'>Search</span>
+          <h3 className='mh-section-title mb-3'>Find Your Next Watch</h3>
+          <p className='mb-4' style={{ color: 'var(--mh-text-secondary)' }}>
+            Enter a movie title in the search bar above to explore matching films.
+          </p>
           <button
-            className='btn custom-go-back-btn'
+            className='btn mh-btn-primary'
             onClick={() => navigate('/')}
           >
-            ⬅ Go Home
+            Back to Home
           </button>
         </div>
       ) : (
         <>
-          <h3
-            className='text-center mb-4 mt-2 font-weight-bold'
-            style={{
-              fontSize: '1.5rem',
-              lineHeight: '1.4',
-              letterSpacing: '0.5px'
-            }}
-          >
-            {loading ? (
-              <span className='text-info'>Searching for &quot;{queryTerm}&quot;...</span>
-            ) : error ? (
-              <span style={{ color: '#ff4e50' }}>Unable to search right now</span>
-            ) : movies.length !== 0 ? (
-              <>
-                <span role='img' aria-label='sparkles'>✨</span>{' '}
-                <span
-                  style={{
-                    background: 'linear-gradient(90deg, #1de9b6, #1dc4e9)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent'
-                  }}
-                >
-                  Explore Our &quot;{queryTerm}&quot; Collection
-                </span>{' '}
-                <span role='img' aria-label='sparkles'>✨</span>
-              </>
-            ) : (
-              <>
-                <span role='img' aria-label='sad'>😔</span>{' '}
-                <span style={{ color: '#ff4e50' }}>
-                  Unfortunately, no results found for &quot;{queryTerm}&quot;
-                </span>
-              </>
+          <div className='mh-section-header mt-2'>
+            <span className='mh-section-eyebrow'>Search Results</span>
+            <h2 className='mh-section-title'>
+              {loading ? (
+                <>Searching for &ldquo;<span className='mh-section-title-accent'>{queryTerm}</span>&rdquo;</>
+              ) : error ? (
+                <span className='text-danger'>Unable to search right now</span>
+              ) : movies.length > 0 ? (
+                <>Results for &ldquo;<span className='mh-section-title-accent'>{queryTerm}</span>&rdquo;</>
+              ) : (
+                <>No matches for &ldquo;<span className='mh-section-title-accent'>{queryTerm}</span>&rdquo;</>
+              )}
+            </h2>
+            <div className='mh-section-divider'></div>
+            {!loading && !error && (
+              <p className='mh-section-subtitle'>
+                {movies.length > 0
+                  ? `Found ${movies.length} ${movies.length === 1 ? 'title' : 'titles'}`
+                  : 'Try checking the spelling or searching with another keyword.'}
+              </p>
             )}
-          </h3>
+          </div>
 
           {loading && (
             <div className='text-center py-5 text-light'>
@@ -74,18 +65,25 @@ export const SearchPage = ({ apiPath }) => {
           )}
 
           {!loading && error && (
-            <div className='alert alert-danger text-center' role='alert'>
+            <div className='alert alert-danger text-center mx-auto' style={{ maxWidth: '600px' }} role='alert'>
               {error}
             </div>
           )}
 
           {!loading && !error && movies.length === 0 && (
-            <div className='text-center mb-4'>
+            <div className='text-center my-4'>
               <button
-                className='btn custom-go-back-btn'
+                className='btn mh-btn-secondary mr-2'
                 onClick={() => navigate(-1)}
               >
-                ⬅ Go Back
+                <i className='fas fa-arrow-left mr-2' aria-hidden='true'></i>
+                Go Back
+              </button>
+              <button
+                className='btn mh-btn-primary'
+                onClick={() => navigate('/')}
+              >
+                Explore Home
               </button>
             </div>
           )}

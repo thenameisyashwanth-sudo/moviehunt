@@ -11,67 +11,64 @@ export const MovieList = ({ title, apiPath }) => {
     document.title = title === 'Home' ? 'MovieHunt' : `${title} | MovieHunt`;
   }, [title]);
 
+  const headingLabel = title === 'Home' ? 'Now Playing' : title;
+
   return (
     <div className='py-4'>
       <div className='container'>
         {title === 'Home' && (
-          <div className='p-4 mb-4 rounded shadow-lg text-center bgimage'>
-            <h2
-              className='h1 font-weight-bold mb-2'
-              style={{ color: '#e8e8e8' }}
-            >
-              Welcome to MovieHunt
-            </h2>
+          <section className='mh-hero mb-5 text-center'>
+            <span className='mh-section-eyebrow mb-2'>Curated Cinema</span>
+            <h1 className='mh-hero-title mb-2'>Welcome to MovieHunt</h1>
             <p
-              className='mb-2 font-italic'
-              style={{ color: '#cfcfcf', fontSize: '0.95rem' }}
+              className='mb-4 mx-auto'
+              style={{ color: 'var(--mh-text-secondary)', maxWidth: '540px', fontSize: '1rem' }}
             >
-              Curating timeless classics &amp; cinematic masterpieces.
-            </p>
-            <p
-              className='small mb-3'
-              style={{
-                background: 'linear-gradient(90deg, #b19cd9, #8ec5fc)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                fontWeight: '500'
-              }}
-            >
-              — MovieHunt Chronicles
+              Curating timeless classics, trending hits, and upcoming cinematic masterpieces.
             </p>
             <button
-              className='btn btn-outline-light rounded-pill px-4 py-2 font-weight-bold shadow-sm'
+              className='btn mh-hero-cta'
               onClick={() => navigate('/top_rated')}
-              style={{ fontSize: '1rem' }}
             >
-              🌟 Explore More
+              Explore Top Rated
             </button>
-          </div>
+          </section>
         )}
-        <h3
-          className='text-center mb-4 mt-3 font-weight-bold head-color'
-          style={{ color: '#aad8ff' }}
-        >
-          ✨ Explore Our {title} Collection ✨
-        </h3>
+
+        <div className='mh-section-header'>
+          <span className='mh-section-eyebrow'>Curated Collection</span>
+          <h2 className='mh-section-title'>
+            <span className='mh-section-title-accent'>{headingLabel}</span>
+          </h2>
+          <div className='mh-section-divider'></div>
+          {!loading && !error && movies.length > 0 && (
+            <p className='mh-section-subtitle'>
+              Showing {movies.length} {movies.length === 1 ? 'movie' : 'movies'}
+            </p>
+          )}
+        </div>
 
         {loading && (
           <div className='text-center py-5 text-light'>
             <div className='spinner-border text-info' role='status'>
               <span className='sr-only'>Loading...</span>
             </div>
-            <p className='mt-2 mb-0'>Loading movies...</p>
+            <p className='mt-3 mb-0' style={{ color: 'var(--mh-text-secondary)' }}>
+              Loading movies...
+            </p>
           </div>
         )}
 
         {!loading && error && (
-          <div className='alert alert-danger text-center' role='alert'>
+          <div className='alert alert-danger text-center mx-auto' style={{ maxWidth: '600px' }} role='alert'>
             {error}
           </div>
         )}
 
         {!loading && !error && movies.length === 0 && (
-          <p className='text-center text-light py-4'>No movies found.</p>
+          <p className='text-center py-4' style={{ color: 'var(--mh-text-secondary)' }}>
+            No movies found.
+          </p>
         )}
 
         {!loading && !error && movies.length > 0 && (

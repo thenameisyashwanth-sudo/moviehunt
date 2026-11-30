@@ -15,22 +15,16 @@ export const Header = () => {
   };
 
   return (
-    <div>
-      <nav
-        className="navbar navbar-expand-md navbar-dark animated-gradient navbar-shadow border-bottom"
-        style={{ minHeight: '70px', paddingTop: '8px', paddingBottom: '8px' }}
-      >
-        <div className="container-fluid">
-          <Link
-            to="/"
-            className="navbar-brand font-weight-bold text-light"
-            style={{ fontSize: '1.4rem' }}
-          >
-            🎬 MovieHunt
+    <header className="sticky-top">
+      <nav className="navbar navbar-expand-md navbar-dark mh-navbar py-2">
+        <div className="container">
+          <Link to="/" className="navbar-brand mh-brand">
+            <span aria-hidden="true">🎬</span>
+            <span className="mh-brand-text">MovieHunt</span>
           </Link>
 
           <button
-            className="navbar-toggler"
+            className="navbar-toggler border-0"
             type="button"
             data-toggle="collapse"
             data-target="#Menu"
@@ -42,33 +36,34 @@ export const Header = () => {
           </button>
 
           <div className="collapse navbar-collapse" id="Menu">
-            <ul className="navbar-nav mr-auto mb-2 mb-md-0">
-              <li className="nav-item">
-                <NavLink to="/" end className="nav-link text-light">Home</NavLink>
+            <ul className="navbar-nav mr-auto my-2 my-md-0">
+              <li className="nav-item mx-md-1">
+                <NavLink to="/" end className="nav-link">Home</NavLink>
               </li>
-              <li className="nav-item">
-                <NavLink to="/top_rated" className="nav-link text-light">Top Rated</NavLink>
+              <li className="nav-item mx-md-1">
+                <NavLink to="/top_rated" className="nav-link">Top Rated</NavLink>
               </li>
-              <li className="nav-item">
-                <NavLink to="/popular" className="nav-link text-light">Popular</NavLink>
+              <li className="nav-item mx-md-1">
+                <NavLink to="/popular" className="nav-link">Popular</NavLink>
               </li>
-              <li className="nav-item">
-                <NavLink to="/upcoming" className="nav-link text-light">Upcoming</NavLink>
+              <li className="nav-item mx-md-1">
+                <NavLink to="/upcoming" className="nav-link">Upcoming</NavLink>
               </li>
             </ul>
 
-            <form className="ml-auto" style={{ minWidth: '200px' }} onSubmit={handleSearch}>
+            <form className="mh-search-wrap ml-md-3" onSubmit={handleSearch}>
+              <i className="fas fa-search mh-search-icon" aria-hidden="true"></i>
               <input
                 type="search"
                 name="search"
-                className="form-control form-control-sm rounded-pill custom-search"
-                placeholder="🔍 Search for the movie..."
-                aria-label="Search"
+                className="form-control mh-search-input"
+                placeholder="Search movies..."
+                aria-label="Search movies"
               />
             </form>
           </div>
         </div>
       </nav>
-    </div>
+    </header>
   )
 }

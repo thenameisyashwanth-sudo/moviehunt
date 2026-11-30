@@ -7,21 +7,15 @@ export const PageNotFound = () => {
   }, []);
 
   return (
-    <div className="container py-5 text-center text-light">
-      <div
-        className="p-5 rounded shadow-lg mx-auto"
-        style={{
-          maxWidth: '560px',
-          background: 'rgba(25, 10, 40, 0.85)',
-          border: '1px solid rgba(155, 89, 182, 0.6)',
-        }}
-      >
-        <h1 className="display-4 font-weight-bold text-info mb-3">404</h1>
-        <h4 className="mb-3">Page Not Found</h4>
-        <p className="text-muted mb-4">
+    <div className='container py-5 text-center text-light'>
+      <div className='mh-glass-panel p-5 mx-auto my-4' style={{ maxWidth: '540px' }}>
+        <span className='mh-section-eyebrow'>Error 404</span>
+        <h1 className='display-3 font-weight-bold mh-section-title-accent mb-2'>404</h1>
+        <h4 className='text-white mb-3'>Page Not Found</h4>
+        <p className='mb-4' style={{ color: 'var(--mh-text-secondary)' }}>
           The page you are looking for does not exist or has been moved.
         </p>
-        <Link to="/" className="btn btn-outline-light rounded-pill px-4">
+        <Link to='/' className='btn mh-btn-primary'>
           Back to Home
         </Link>
       </div>

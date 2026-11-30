@@ -4,13 +4,14 @@ import { Header } from './Components/Header'
 import { Footer } from './Components/Footer'
 
 function App() {
-
   return (
-    <>
-     <Header></Header>
-     <AllRoutes></AllRoutes>
-     <Footer></Footer>
-    </>
+    <div className="app-shell">
+      <Header />
+      <main className="app-main">
+        <AllRoutes />
+      </main>
+      <Footer />
+    </div>
   )
 }
 
