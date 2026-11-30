@@ -405,6 +405,7 @@ body::before {
   color: #ffffff;
 }
 
+.btn.mh-btn-primary,
 .mh-btn-primary {
   background: linear-gradient(135deg, #7c3aed, #0891b2);
   color: #ffffff !important;
@@ -415,6 +416,46 @@ body::before {
   font-weight: 600;
   box-shadow: 0 8px 20px rgba(124, 58, 237, 0.32);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.mh-subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mh-subscribe-form .mh-input-dark,
+.mh-subscribe-form .mh-btn-primary {
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .mh-subscribe-form {
+    flex-direction: row;
+    align-items: center;
+    max-width: 380px;
+  }
+
+  .mh-subscribe-form .mh-input-dark {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .mh-subscribe-form .mh-btn-primary {
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .mh-subscribe-form {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 .mh-btn-primary:hover {

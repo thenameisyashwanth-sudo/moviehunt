@@ -52,13 +52,12 @@ export const Footer = () => {
               Get updates on new releases &amp; curated collections.
             </p>
             <form
-              className='d-flex flex-column flex-sm-row justify-content-center justify-content-md-start mb-2'
+              className='mh-subscribe-form mb-2'
               onSubmit={handleSubscribe}
             >
               <input
                 type='email'
-                className='form-control mh-input-dark mr-sm-2 mb-2 mb-sm-0'
-                style={{ maxWidth: '240px' }}
+                className='form-control mh-input-dark'
                 placeholder='Email address'
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
