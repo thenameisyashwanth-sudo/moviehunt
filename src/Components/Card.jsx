@@ -1,9 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { TMDB_IMAGE_BASE } from '../config/tmdb'
 
 export const Card = ({ propsmovie }) => {
-  const { id,poster_path, title, vote_average, vote_count, overview } = propsmovie;
-  const image = poster_path ? `https://image.tmdb.org/t/p/original${poster_path}` : "FileNotFound.jpg";
+  const { id, poster_path, title, vote_average, vote_count, overview } = propsmovie;
+  const image = poster_path ? `${TMDB_IMAGE_BASE}${poster_path}` : '/FileNotFound.jpg';
+  const formattedRating = typeof vote_average === 'number' ? vote_average.toFixed(1) : '-';
 
   return (
     <div className='col mb-4'>
@@ -31,6 +33,10 @@ export const Card = ({ propsmovie }) => {
           src={image}
           alt={title}
           className='card-img-top'
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = '/FileNotFound.jpg';
+          }}
           style={{
             width: '100%',
             height: '300px',
@@ -48,13 +54,13 @@ export const Card = ({ propsmovie }) => {
               textOverflow: 'ellipsis'
             }}
           >
-            {overview}
+            {overview || 'No overview available.'}
           </p>
           <div className='d-flex justify-content-between align-items-center mt-auto'>
-            <Link to={`/${id}`} className='btn btn-sm btn-outline-light rounded-pill px-2 py-0'>Read More</Link>
+            <Link to={`/movie/${id}`} className='btn btn-sm btn-outline-light rounded-pill px-2 py-0'>Read More</Link>
             <small style={{ color: '#f0f0f0' }} className='font-weight-bold'>
-              <i className='fas fa-star mr-1 text-warning'></i> {vote_average}
-              <span className='ml-1 small'>| {vote_count} reviews</span>
+              <i className='fas fa-star mr-1 text-warning'></i> {formattedRating}
+              <span className='ml-1 small'>| {vote_count ?? 0} reviews</span>
             </small>
           </div>
         </div>

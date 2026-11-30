@@ -15,11 +15,10 @@
 body {
   background: linear-gradient(-45deg, #1a002d, #3a005f, #0a0026, #220044);
   background-size: 600% 600%;
-  animation: monsterBG 20s ease infinite;
   color: #e0e0e0;
   position: relative;
   overflow-x: hidden;
-  animation: fadeInBody 1.2s ease;
+  animation: monsterBG 20s ease infinite, fadeInBody 1.2s ease;
 }
 
 @keyframes monsterBG {
@@ -226,14 +225,6 @@ h3 {
 .custom-go-back-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 10px rgba(255, 150, 130, 0.6);
-}
-.custom-search {
-  background: linear-gradient(90deg, #8e2de2, #4a00e0);
-  color: #fff;
-  border: none;
-  padding: 6px 12px;
-  font-size: 0.9rem;
-  transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 .custom-search {
   background: #ffffff;

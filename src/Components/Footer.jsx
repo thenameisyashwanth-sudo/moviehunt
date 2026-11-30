@@ -57,10 +57,10 @@ export const Footer = () => {
             </form>
             {message && <div className='small mt-1'>{message}</div>}
             <div className='mt-2'>
-              <a href='#' className='text-light mx-2'><i className='fab fa-facebook-f fa-lg'></i></a>
-              <a href='#' className='text-light mx-2'><i className='fab fa-twitter fa-lg'></i></a>
-              <a href='#' className='text-light mx-2'><i className='fab fa-instagram fa-lg'></i></a>
-              <a href='#' className='text-light mx-2'><i className='fab fa-youtube fa-lg'></i></a>
+              <a href='https://facebook.com' target='_blank' rel='noopener noreferrer' aria-label='Facebook' className='text-light mx-2'><i className='fab fa-facebook-f fa-lg'></i></a>
+              <a href='https://twitter.com' target='_blank' rel='noopener noreferrer' aria-label='Twitter' className='text-light mx-2'><i className='fab fa-twitter fa-lg'></i></a>
+              <a href='https://instagram.com' target='_blank' rel='noopener noreferrer' aria-label='Instagram' className='text-light mx-2'><i className='fab fa-instagram fa-lg'></i></a>
+              <a href='https://youtube.com' target='_blank' rel='noopener noreferrer' aria-label='YouTube' className='text-light mx-2'><i className='fab fa-youtube fa-lg'></i></a>
             </div>
           </div>
         </div>

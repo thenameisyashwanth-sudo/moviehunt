@@ -1,49 +1,152 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { TMDB_API_KEY, TMDB_IMAGE_BASE, buildTmdbUrl } from '../config/tmdb';
 
 export const MovieDetails = () => {
-  const params = useParams();
-  const key = "edacffbb00b450a8b2972167cbdb8827";
-  const [movie, setMovie] = useState({});
+  const { id } = useParams();
+  const [movie, setMovie] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [trailerKey, setTrailerKey] = useState(null);
   const [showTrailer, setShowTrailer] = useState(false);
-  const url = `https://api.themoviedb.org/3/movie/${params.id}?api_key=${key}`;
+  const [trailerMessage, setTrailerMessage] = useState('');
 
   useEffect(() => {
-    async function fetchMovies() {
-      const response = await fetch(url);
-      const result = await response.json();
-      setMovie(result);
-    }
-    fetchMovies();
-  }, [url]);
+    setTrailerKey(null);
+    setShowTrailer(false);
+    setTrailerMessage('');
 
-  const image = movie.poster_path
-    ? `https://image.tmdb.org/t/p/original${movie.poster_path}`
-    : "react.svg";
+    if (!TMDB_API_KEY) {
+      setMovie(null);
+      setLoading(false);
+      setError('TMDB API key is missing. Add VITE_TMDB_API_KEY to your .env file.');
+      return;
+    }
+
+    if (!id || !/^\d+$/.test(id)) {
+      setMovie(null);
+      setLoading(false);
+      setError('Invalid movie ID.');
+      return;
+    }
+
+    const controller = new AbortController();
+    const url = buildTmdbUrl(`/movie/${id}`);
+
+    async function fetchMovie() {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(
+            response.status === 404
+              ? 'Movie not found.'
+              : `Failed to load movie details (${response.status}).`
+          );
+        }
+        const result = await response.json();
+        setMovie(result);
+        document.title = result.title ? `${result.title} | MovieHunt` : 'Movie Details | MovieHunt';
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          setMovie(null);
+          setError(err.message || 'Failed to load movie details.');
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchMovie();
+
+    return () => controller.abort();
+  }, [id]);
 
   const handlePlayTrailer = async () => {
-    const trailerUrl = `https://api.themoviedb.org/3/movie/${params.id}/videos?api_key=${key}`;
-    const response = await fetch(trailerUrl);
-    const result = await response.json();
-    const trailer = result.results.find(video => video.type === "Trailer" && video.site === "YouTube");
-    if (trailer) {
-      setTrailerKey(trailer.key);
-      setShowTrailer(true);
+    if (trailerKey) {
+      setShowTrailer((prev) => !prev);
+      return;
+    }
+
+    setTrailerMessage('');
+    try {
+      const trailerUrl = buildTmdbUrl(`/movie/${id}/videos`);
+      const response = await fetch(trailerUrl);
+      if (!response.ok) {
+        throw new Error(`Unable to fetch trailer (${response.status}).`);
+      }
+      const result = await response.json();
+      const videos = Array.isArray(result.results) ? result.results : [];
+      const trailer =
+        videos.find((video) => video.type === 'Trailer' && video.site === 'YouTube') ||
+        videos.find((video) => video.site === 'YouTube');
+
+      if (trailer?.key) {
+        setTrailerKey(trailer.key);
+        setShowTrailer(true);
+      } else {
+        setTrailerMessage('No YouTube trailer is available for this movie.');
+      }
+    } catch (err) {
+      setTrailerMessage(err.message || 'Unable to load trailer.');
     }
   };
+
+  if (loading) {
+    return (
+      <div className='container py-5 text-center text-light'>
+        <div className='spinner-border text-info' role='status'>
+          <span className='sr-only'>Loading...</span>
+        </div>
+        <p className='mt-2 mb-0'>Loading movie details...</p>
+      </div>
+    );
+  }
+
+  if (error || !movie) {
+    return (
+      <div className='container py-5 text-center'>
+        <div className='alert alert-danger' role='alert'>
+          {error || 'Movie not found.'}
+        </div>
+        <Link to='/' className='btn btn-outline-light rounded-pill px-4 mt-2'>
+          Back to Home
+        </Link>
+      </div>
+    );
+  }
+
+  const image = movie.poster_path
+    ? `${TMDB_IMAGE_BASE}${movie.poster_path}`
+    : '/FileNotFound.jpg';
+
+  const formattedRating =
+    typeof movie.vote_average === 'number' && movie.vote_average > 0
+      ? `${movie.vote_average.toFixed(1)} / 10`
+      : '-';
 
   return (
     <div className='container py-4'>
       <div className='row'>
         <div className='col-md-4 mb-3'>
-          <img src={image} alt={movie.title} className='img-fluid rounded shadow-sm' />
+          <img
+            src={image}
+            alt={movie.title}
+            className='img-fluid rounded shadow-sm'
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = '/FileNotFound.jpg';
+            }}
+          />
         </div>
         <div className='col-md-8'>
           <h3 className='text-info mb-3'>{movie.title}</h3>
-          <p className='text-light mb-3'>{movie.overview}</p>
+          <p className='text-light mb-3'>{movie.overview || 'No overview available.'}</p>
 
-          {movie.genres && (
+          {Array.isArray(movie.genres) && movie.genres.length > 0 && (
             <div className='mb-3'>
               {movie.genres.map((genre) => (
                 <span
@@ -94,7 +197,7 @@ export const MovieDetails = () => {
                 </tr>
                 <tr>
                   <th className='pr-3 py-2'>⭐ Rating:</th>
-                  <td className='py-2 px-3'>{movie.vote_average ? `${movie.vote_average} / 10` : '-'}</td>
+                  <td className='py-2 px-3'>{formattedRating}</td>
                 </tr>
                 <tr>
                   <th className='pr-3 py-2'>💰 Budget:</th>
@@ -111,22 +214,24 @@ export const MovieDetails = () => {
               </tbody>
             </table>
 
-            <div className="mt-4 d-flex flex-column flex-md-row">
-              <a
-                href={`https://www.imdb.com/title/${movie.imdb_id}`}
-                className="btn btn-danger mb-2 mb-md-0 w-100 w-md-auto rich-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  padding: '0.4rem 0.9rem',
-                  fontSize: '0.9rem',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                🎬 View on IMDb
-              </a>
+            <div className='mt-4 d-flex flex-column flex-md-row'>
+              {movie.imdb_id && (
+                <a
+                  href={`https://www.imdb.com/title/${movie.imdb_id}`}
+                  className='btn btn-danger mb-2 mb-md-0 w-100 w-md-auto rich-btn'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  style={{
+                    padding: '0.4rem 0.9rem',
+                    fontSize: '0.9rem',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  🎬 View on IMDb
+                </a>
+              )}
               <button
-                className="btn btn-success w-100 w-md-auto ms-md-auto rich-btn"
+                className='btn btn-success w-100 w-md-auto ml-md-auto rich-btn'
                 onClick={handlePlayTrailer}
                 style={{
                   background: 'linear-gradient(135deg, #28a745, #218838)',
@@ -136,9 +241,13 @@ export const MovieDetails = () => {
                   whiteSpace: 'nowrap'
                 }}
               >
-                ▶ Play Trailer
+                {showTrailer ? '⏹ Hide Trailer' : '▶ Play Trailer'}
               </button>
             </div>
+
+            {trailerMessage && (
+              <p className='text-warning small mt-3 mb-0'>{trailerMessage}</p>
+            )}
           </div>
         </div>
       </div>
