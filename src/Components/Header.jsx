@@ -56,7 +56,7 @@ export const Header = () => {
               <input
                 type="search"
                 name="search"
-                className="form-control mh-search-input"
+                className="mh-search-input"
                 placeholder="Search movies..."
                 aria-label="Search movies"
               />

@@ -57,8 +57,8 @@ export const Footer = () => {
             >
               <input
                 type='email'
-                className='form-control mh-search-input mr-sm-2 mb-2 mb-sm-0'
-                style={{ paddingLeft: '1rem', maxWidth: '240px' }}
+                className='form-control mh-input-dark mr-sm-2 mb-2 mb-sm-0'
+                style={{ maxWidth: '240px' }}
                 placeholder='Email address'
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
