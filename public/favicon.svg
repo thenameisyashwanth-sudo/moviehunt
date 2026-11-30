@@ -1,18 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="mhGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1a0538" />
-      <stop offset="55%" stop-color="#7c3aed" />
-      <stop offset="100%" stop-color="#06b6d4" />
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#190538" />
+      <stop offset="100%" stop-color="#0b011c" />
     </linearGradient>
+    <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b8fc2" />
+      <stop offset="100%" stop-color="#6d5f94" />
+    </linearGradient>
+    <linearGradient id="stripeBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+    <clipPath id="bottomHeaderClip">
+      <rect x="13" y="27" width="38" height="9" rx="1.5" />
+    </clipPath>
+    <clipPath id="topArmClip">
+      <rect x="0" y="0" width="38" height="8.5" rx="2" />
+    </clipPath>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#mhGrad)" />
-  <rect x="10" y="13" width="44" height="38" rx="7" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2.5" />
-  <circle cx="16" cy="20" r="2" fill="#e9d5ff" />
-  <circle cx="16" cy="32" r="2" fill="#e9d5ff" />
-  <circle cx="16" cy="44" r="2" fill="#e9d5ff" />
-  <circle cx="48" cy="20" r="2" fill="#a5f3fc" />
-  <circle cx="48" cy="32" r="2" fill="#a5f3fc" />
-  <circle cx="48" cy="44" r="2" fill="#a5f3fc" />
-  <path d="M27 22.5 L42 32 L27 41.5 Z" fill="#ffffff" />
+
+  <!-- Rounded dark cosmic backdrop -->
+  <rect width="64" height="64" rx="15" fill="url(#bgGrad)" />
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#8b5cf6" stroke-opacity="0.35" stroke-width="1.5" />
+
+  <!-- Lower clapperboard body -->
+  <rect x="13" y="27" width="38" height="26" rx="5" fill="url(#boardGrad)" />
+  <!-- Subtle left 3D shadow edge -->
+  <path d="M13 32 C13 29.2 15.2 27 18 27 L17 27 L17 53 L18 53 C15.2 53 13 50.8 13 48 Z" fill="#3b2663" opacity="0.55" />
+
+  <!-- Lower striped header -->
+  <g clip-path="url(#bottomHeaderClip)">
+    <rect x="13" y="27" width="38" height="9" fill="url(#stripeBg)" />
+    <polygon points="17,27 23,27 19,36 13,36" fill="#ede9fe" />
+    <polygon points="29,27 35,27 31,36 25,36" fill="#ede9fe" />
+    <polygon points="41,27 47,27 43,36 37,36" fill="#ede9fe" />
+  </g>
+
+  <!-- Open angled upper clapper arm -->
+  <g transform="translate(12, 19) rotate(-14)">
+    <g clip-path="url(#topArmClip)">
+      <rect x="0" y="0" width="38" height="8.5" fill="url(#stripeBg)" />
+      <polygon points="5,0 11,0 15,8.5 9,8.5" fill="#ede9fe" />
+      <polygon points="17,0 23,0 27,8.5 21,8.5" fill="#ede9fe" />
+      <polygon points="29,0 35,0 39,8.5 33,8.5" fill="#ede9fe" />
+    </g>
+    <rect x="0" y="0" width="38" height="8.5" rx="2" fill="none" stroke="#4c1d95" stroke-opacity="0.4" stroke-width="1" />
+  </g>
 </svg>
