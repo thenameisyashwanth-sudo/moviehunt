@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/tmdb-api/:path*",
+      "destination": "https://api.themoviedb.org/3/:path*"
+    },
+    {
+      "source": "/tmdb-img/:path*",
+      "destination": "https://image.tmdb.org/:path*"
+    },
+    {
+      "source": "/((?!tmdb-api|tmdb-img).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
